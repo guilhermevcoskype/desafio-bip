@@ -1,7 +1,9 @@
 package com.example.backend.controller;
 
+import com.example.backend.dto.BeneficioDTO;
 import com.example.backend.service.BeneficioService;
 import com.example.ejb.model.Beneficio;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +19,40 @@ public class BeneficioController {
 
     private final BeneficioService beneficioService;
 
+    @GetMapping
+    public List<BeneficioDTO> findAll() {
+        return beneficioService.findByAtivoTrue()
+                .stream()
+                .map(BeneficioDTO::fromEntity)
+                .toList();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<BeneficioDTO> find(@PathVariable Long id) {
+        return ResponseEntity.ok(BeneficioDTO.fromEntity(beneficioService.findByIdAndAtivoTrue(id)));
+    }
+
+    @PostMapping
+    public ResponseEntity<BeneficioDTO> create(@Valid @RequestBody BeneficioDTO dto) {
+        Beneficio saved = beneficioService.save(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(BeneficioDTO.fromEntity(saved));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<BeneficioDTO> update(
+            @PathVariable Long id,
+            @Valid @RequestBody BeneficioDTO dto) {
+
+        Beneficio updated = beneficioService.update(id, dto);
+        return ResponseEntity.ok(BeneficioDTO.fromEntity(updated));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        beneficioService.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @PostMapping("/transferir")
     public ResponseEntity<Void> transfer(
             @RequestParam Long deId,
@@ -27,26 +63,4 @@ public class BeneficioController {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping
-    public List<Beneficio> findAll() {
-        return beneficioService.findByAtivoTrue();
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<Beneficio> find(@PathVariable Long id) {
-        return ResponseEntity.ok(beneficioService.findByIdAndAtivoTrue(id));
-    }
-
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Beneficio create(@RequestBody Beneficio beneficio) {
-        return beneficioService.save(beneficio);
-    }
-
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        beneficioService.deleteById(id);
-        return ResponseEntity.noContent().build();
-    }
 }
