@@ -1,16 +1,33 @@
-name: CI
+name: CI - Java Backend
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+    branches: [ "main" ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
+      # 1. Baixa o código do repositório
       - uses: actions/checkout@v3
+
+      # 2. Configura o ambiente Java
       - name: Set up JDK 17
         uses: actions/setup-java@v3
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Build backend
-        run: mvn -B -f backend-module clean package
+          cache: 'maven' # Ativa o cache para builds mais rápidos
+
+      # 3. Compila e Instala os módulos (Raiz)
+      # O 'install' garante que o ejb-module vá para o repo local e o backend o encontre
+      - name: Build and Install all modules
+        run: mvn -B clean install
+
+      # 4. (Opcional) Passo específico para garantir que os testes rodaram
+      # Como o 'install' já roda os testes, este passo serve para gerar relatórios se desejar
+      - name: Run Tests
+        run: mvn test
