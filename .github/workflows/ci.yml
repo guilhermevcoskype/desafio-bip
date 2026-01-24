@@ -21,7 +21,7 @@ jobs:
           cache: 'maven'
 
       - name: Build and Test Backend
-        run: mvn clean verify -f backend/pom.xml
+        run: mvn clean verify -f backend-module/pom.xml
 
   # --- JOB DO FRONTEND (ANGULAR) ---
   frontend-build:
