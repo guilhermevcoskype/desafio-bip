@@ -1,0 +1,105 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0 text-primary fw-bold">Gestão de Benefícios</h2>
+    <button class="btn btn-success px-4 shadow-sm" (click)="irParaNovo()">
+      <span class="me-1">+</span> Novo Benefício
+    </button>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4">ID</th>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th class="text-end">Valor</th>
+            <th class="text-center">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of beneficios; track item.id) {
+          <tr>
+            <td class="ps-4"><span class="badge bg-light text-dark border">{{ item.id }}</span></td>
+            <td class="fw-semibold">{{ item.nome }}</td>
+            <td class="text-muted">{{ item.descricao }}</td>
+            <td class="text-end fw-bold text-success">{{ formatarMoeda(item.valor) }}</td>
+            <td class="text-center">
+              <div class="btn-group">
+                <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"
+                  data-bs-target="#modalTransferencia" (click)="prepararTransferencia(item)" title="Transferir Saldo">
+                  💸
+                </button>
+                <button class="btn btn-sm btn-outline-primary" (click)="editar(item.id!)" title="Editar">
+                  ✏️
+                </button>
+                <button class="btn btn-sm btn-outline-danger" (click)="excluir(item.id!)" title="Excluir">
+                  🗑️
+                </button>                
+              </div>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="5" class="text-center py-5">
+              <p class="text-muted mb-0">Nenhum benefício encontrado.</p>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalTransferencia" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header bg-warning text-dark">
+        <h5 class="modal-title fw-bold" id="modalLabel">Transferência entre Benefícios</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <div class="alert alert-info border-0 mb-4">
+          <small class="d-block text-uppercase fw-bold opacity-75">Origem</small>
+          <strong>{{ beneficioOrigem?.nome }}</strong>
+          <span class="float-end">{{ formatarMoeda(beneficioOrigem?.valor || 0) }}</span>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold">ID do Benefício de Destino</label>
+          <input type="number" class="form-control" [(ngModel)]="beneficioDestinoId" (blur)="validarDestino()"
+            placeholder="Digite o ID do destinatário">
+
+          @if (nomeDestinoEncontrado) {
+          <div class="form-text text-success fw-semibold mt-2">
+            ✓ Destinatário encontrado: {{ nomeDestinoEncontrado }}
+          </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold">Valor a Transferir</label>
+          <div class="input-group">
+            <span class="input-group-text">R$</span>
+            <input type="text" class="form-control" 
+                   (input)="onValorTransferenciaInput($event)"
+                   placeholder="0,00">
+          </div>
+          <div class="form-text text-muted">O valor será debitado imediatamente da conta de origem.</div>
+        </div>
+      </div>
+
+      <div class="modal-footer border-0 bg-light">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary px-4"
+          [disabled]="!nomeDestinoEncontrado || valorTransferencia <= 0" (click)="confirmarTransferencia()"
+          data-bs-dismiss="modal">
+          Confirmar Transferência
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
