@@ -1,4 +1,5 @@
 ![Build Status](https://github.com/guilhermevcoskype/desafio-bip/actions/workflows/ci.yml/badge.svg)
+
 # 💰 Sistema de Gestão de Benefícios - Solução
 
 Esta é a minha implementação para o desafio técnico de gestão de benefícios. O foco foi criar uma aplicação resiliente, segura e com alta rastreabilidade de dados.
@@ -11,6 +12,7 @@ Esta é a minha implementação para o desafio técnico de gestão de benefício
 - **Locking Otimista (@Version)**: Proteção nativa contra escrita simultânea (Lost Update).
 - **Soft Delete**: Implementado para manter integridade histórica dos dados.
 - **Swagger/OpenAPI**: Documentação interativa para testes da API.
+- **H2 Database**: Banco em memória para desenvolvimento e testes.
 
 ### Frontend
 - **Angular 20**: Uso de componentes Standalone e Sinais (Signals) para melhor performance.
@@ -24,27 +26,159 @@ Este projeto utiliza **GitHub Actions** para garantir a integridade do código. 
 
 ---
 
-## 🏗️ Decisões de Arquitetura (O que o avaliador vai focar)
-
-1. **Transacionalidade nas Transferências**: O método de transferência no EJB garante que se um débito falhar ou o crédito no destino falhar, a operação é revertida integralmente.
-2. **Segurança de Concorrência**: Através do campo `version`, garantimos que se dois usuários tentarem editar o mesmo benefício ao mesmo tempo, o sistema disparará um erro `409 Conflict`, evitando perda de dados.
-3. **CI/CD com GitHub Actions**: Configurei um pipeline que automatiza o build e os testes de integração em cada Push, garantindo que o código na branch principal esteja sempre estável.
-
----
-
 ## 🚀 Como Executar
 
 ### Pré-requisitos
-- JDK 17, Maven e Node.js 20+.
+- **JDK 17** ou superior
+- **Maven 3.8+**
+- **Node.js 20+** e npm
 
-### Instalação
-1. Clone o repositório.
-2. No diretório `backend`, execute: `mvn spring-boot:run`
-3. No diretório `frontend`, execute: `npm install` e `npm start`
+### Instalação e Execução
+
+#### 1️⃣ Clone o repositório
+```bash
+git clone https://github.com/guilhermevcoskype/desafio-bip.git
+cd desafio-bip
+```
+
+#### 2️⃣ Execute o Backend
+```bash
+cd backend-module
+mvn spring-boot:run
+```
+✅ Aguarde a mensagem: `Started Application in X seconds`
+
+#### 3️⃣ Execute o Frontend (em outro terminal)
+```bash
+cd frontend
+npm install
+npm start
+```
+
+### 🌐 Acessando a Aplicação
+
+Após executar os passos acima:
+
+- 🎨 **Frontend**: http://localhost:4200
+- 🔧 **Backend API**: http://localhost:8080
+- 📚 **Swagger UI**: http://localhost:8080/swagger-ui.html
+- 🗄️ **H2 Console**: http://localhost:8080/h2-console
+  - JDBC URL: `jdbc:h2:mem:testdb`
+  - Username: `sa`
+  - Password: (deixar em branco)
 
 ---
 
-## 📖 Documentação do Desafio (Original)
+## 📡 Principais Endpoints da API
+
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/api/beneficios` | Lista todos os benefícios ativos |
+| GET | `/api/beneficios/{id}` | Busca benefício por ID |
+| POST | `/api/beneficios` | Cria novo benefício |
+| PUT | `/api/beneficios/{id}` | Atualiza benefício existente |
+| DELETE | `/api/beneficios/{id}` | Remove benefício (soft delete) |
+| POST | `/api/beneficios/transferir` | Transfere valor entre benefícios |
+
+### 📝 Exemplo de Uso
+
+**Criar Benefício:**
+```bash
+curl -X POST http://localhost:8080/api/beneficios \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nome": "Vale Alimentação",
+    "descricao": "Benefício mensal",
+    "valor": 500.00
+  }'
+```
+
+**Transferir Valor:**
+```bash
+curl -X POST http://localhost:8080/api/beneficios/transferir \
+  -H "Content-Type: application/json" \
+  -d '{
+    "origemId": 1,
+    "destinoId": 2,
+    "valor": 100.00
+  }'
+```
+
+📖 **Documentação completa**: Acesse o Swagger em http://localhost:8080/swagger-ui.html
+
+---
+
+## 🧪 Executando os Testes
+
+### Backend
+```bash
+cd backend
+mvn test
+```
+
+### Frontend
+```bash
+cd frontend
+npm test
+```
+
+### Cobertura de Testes
+```bash
+# Backend
+mvn clean verify
+
+# Frontend
+npm run test:coverage
+```
+
+---
+
+## 🏗️ Decisões de Arquitetura
+
+### 1. Transacionalidade nas Transferências
+O método de transferência no EJB e Spring garantem atomicidade: se um débito falhar ou o crédito no destino falhar, a operação é **revertida integralmente**.
+
+### 2. Segurança de Concorrência
+Através do campo `@Version`, implementei **Optimistic Locking**. Se dois usuários tentarem editar o mesmo benefício simultaneamente, o sistema dispara um erro `409 Conflict`, evitando **Lost Updates**.
+
+### 3. Soft Delete
+Benefícios não são deletados fisicamente do banco. O campo `ativo` permite manter o histórico completo e rastreabilidade de todas as operações.
+
+### 4. CI/CD com GitHub Actions
+Pipeline automatizado que executa:
+- Build do backend e frontend
+- Testes de integração com H2
+- Validação de código (lint)
+- Garantia de que a branch principal está sempre estável
+
+---
+
+## 🔧 Troubleshooting
+
+### Porta 8080 já está em uso
+```bash
+# Linux/Mac
+lsof -ti:8080 | xargs kill -9
+
+# Windows
+netstat -ano | findstr :8080
+taskkill /PID <PID> /F
+```
+
+### Erro ao instalar dependências do frontend
+```bash
+rm -rf node_modules package-lock.json
+npm cache clean --force
+npm install
+```
+
+### Testes falhando
+- Certifique-se de que nenhuma instância do backend está rodando
+- Execute `mvn clean` antes de `mvn test`
+
+---
+
+## 📖 Documentação Original do Desafio
 
 # 🏗️ Desafio Fullstack Integrado
 🚨 Instrução Importante (LEIA ANTES DE COMEÇAR)
