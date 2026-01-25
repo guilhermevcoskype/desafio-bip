@@ -1,6 +1,7 @@
 package com.example.backend.exception;
 
 import com.example.backend.dto.ErrorDTO;
+import com.example.ejb.exception.BusinessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
@@ -24,6 +25,15 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorDTO(
                 "Este registro foi alterado por outro usuário. Por favor, recarregue os dados.",
                 409, System.currentTimeMillis()
+        ));
+    }
+
+    // Captura erro de negócio (Como valores inválidos e saldo insuficiente)
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<ErrorDTO> handleRuntime(BusinessException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ErrorDTO(
+                ex.getMessage(),
+                400, System.currentTimeMillis()
         ));
     }
 

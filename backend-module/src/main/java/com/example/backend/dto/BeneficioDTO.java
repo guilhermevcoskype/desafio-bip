@@ -3,6 +3,7 @@ package com.example.backend.dto;
 import com.example.ejb.model.Beneficio;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
+
 import java.math.BigDecimal;
 
 public record BeneficioDTO(
