@@ -23,7 +23,7 @@ export class BeneficioFormComponent implements OnInit {
     this.form = this.fb.group({
       id: [null],
       nome: ['', [Validators.required, Validators.minLength(3)]],
-      descricao: ['', Validators.required],
+      descricao: [''],
       valor: [0, [Validators.required, Validators.min(0)]],
       ativo: [true],
       version: [0] // Campo crucial para o Locking Otimista
@@ -53,9 +53,9 @@ export class BeneficioFormComponent implements OnInit {
         alert('Salvo com sucesso!');
         this.router.navigate(['/beneficios']);
       },
-      error: (err) => {
-        // O tratamento do erro 409 (Concorrência) já está no seu Service!
-        console.error('Erro na operação', err);
+      error: (resp) => {
+        console.error('Erro ao salvar benefício', resp.error);
+        alert(resp.error.mensagem) // O alert amigável já vem do Service
       }
     });
   }
