@@ -34,7 +34,6 @@ export class BeneficioListComponent implements OnInit {
     this.beneficioService.findAll().subscribe({
       next: (dados) => this.beneficios.set(dados),
       error: (resp) => {
-        console.error('Erro ao carregar benefício', resp.error);
         alert(resp.error.mensagem);
       }
     });
@@ -50,14 +49,13 @@ export class BeneficioListComponent implements OnInit {
 
   excluir(id: number): void {
     if (confirm('Deseja realmente excluir este benefício?')) {
-      // Chama o deleteById(id) do seu EJB
+      // Chama o deleteById(id) do EJB (que desativa o benefício)
       this.beneficioService.delete(id).subscribe({
         next: () => {
           alert('Benefício excluído com sucesso!');
           this.carregarBeneficios(); // Atualiza a lista
         },
         error: (resp) => {
-        console.error('Erro ao excluir benefício', resp.error);
         alert(resp.error.mensagem) // O alert amigável já vem do Service
       }
       });
@@ -68,7 +66,7 @@ export class BeneficioListComponent implements OnInit {
     return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valor);
   }
 
-  // Abre o modal e limpa estados anteriores
+  // Abre o modal (comando do Bootstrap) e limpa estados anteriores
   prepararTransferencia(beneficio: Beneficio) {
     this.beneficioOrigem.set(beneficio);
     this.beneficioDestinoId.set(undefined);
@@ -77,14 +75,13 @@ export class BeneficioListComponent implements OnInit {
     this.inputValorDisplay.set('0,00');
   }
 
-  // Busca o nome do destino para dar segurança ao usuário
+  // Busca o nome do destino ao perder o foco do campo
   validarDestino() {
     if (this.beneficioDestinoId()) {
       this.beneficioService.findById(this.beneficioDestinoId()!).subscribe({
         next: (b) => this.nomeDestinoEncontrado.set(b.nome),
         error: (resp) => {
           this.nomeDestinoEncontrado.set('');
-          console.error('Erro ao validar destino', resp.error);
           alert(resp.error.mensagem);
           this.resetarFormularioTransferencia();
         }
@@ -109,7 +106,6 @@ export class BeneficioListComponent implements OnInit {
         this.resetarFormularioTransferencia();
       },
       error: (resp) => {
-        console.error('Erro ao transferir benefício', resp.error);
         alert(resp.error.mensagem);
         this.resetarFormularioTransferencia();
       }

@@ -1,18 +1,17 @@
+import { BeneficioListComponent } from './beneficio-list.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BeneficioList } from './beneficio-list';
-
 describe('BeneficioList', () => {
-  let component: BeneficioList;
-  let fixture: ComponentFixture<BeneficioList>;
+  let component: BeneficioListComponent;
+  let fixture: ComponentFixture<BeneficioListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BeneficioList]
+      imports: [BeneficioListComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(BeneficioList);
+    fixture = TestBed.createComponent(BeneficioListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
