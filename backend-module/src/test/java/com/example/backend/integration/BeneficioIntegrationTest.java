@@ -84,7 +84,7 @@ class BeneficioIntegrationTest {
 
     @Test
     void deveTestarCRUDESoftDelete() {
-        // CREATE usando DTO (como o Controller agora exige @RequestBody BeneficioDTO)
+        // CREATE usando DTO
         BeneficioDTO novoDto = new BeneficioDTO(null, "Novo Beneficio", "Desc", new BigDecimal("300.00"), true, 0L);
 
         ResponseEntity<BeneficioDTO> responseCreate = restTemplate.postForEntity("/api/beneficios", novoDto, BeneficioDTO.class);

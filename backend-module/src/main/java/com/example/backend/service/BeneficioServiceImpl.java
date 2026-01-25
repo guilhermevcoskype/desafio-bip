@@ -4,7 +4,6 @@ import com.example.backend.dto.BeneficioDTO;
 import com.example.backend.repository.BeneficioRepository;
 import com.example.ejb.BeneficioEjbService;
 import com.example.ejb.model.Beneficio;
-import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,8 +23,7 @@ public class BeneficioServiceImpl implements BeneficioService {
 
     @Override
     public Beneficio findByIdAndAtivoTrue(Long id) {
-        return repository.findByIdAndAtivoTrue(id)
-                .orElseThrow(() -> new RuntimeException("Benefício não encontrado ou inativo."));
+        return repository.findByIdAndAtivoTrue(id).orElseThrow(() -> new RuntimeException("Benefício não encontrado ou inativo."));
     }
 
     @Override
@@ -75,12 +73,6 @@ public class BeneficioServiceImpl implements BeneficioService {
     @Transactional
     public void transfer(Long from, Long to, BigDecimal valor) {
 
-        // Validação: Impedir transferência de/para inativos
-        if (!repository.existsByIdAndAtivoTrue(from) || !repository.existsByIdAndAtivoTrue(to)) {
-            throw new RuntimeException("Transferência abortada: Um dos benefícios está inativo.");
-        }
-
-        // Agora sim chama o EJB com segurança
         ejbService.transfer(from, to, valor);
     }
 }

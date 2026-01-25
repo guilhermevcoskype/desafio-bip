@@ -34,23 +34,9 @@ class BeneficioServiceTest {
     void deveChamarEjbAoTransferir() {
         BigDecimal valor = new BigDecimal("100.00");
 
-        // Configura o mock para passar na validação de segurança
-        when(repository.existsByIdAndAtivoTrue(1L)).thenReturn(true);
-        when(repository.existsByIdAndAtivoTrue(2L)).thenReturn(true);
-
         service.transfer(1L, 2L, valor);
 
         verify(ejbService, times(1)).transfer(1L, 2L, valor);
-    }
-
-    @Test
-    @DisplayName("Deve lançar exceção se um dos benefícios estiver inativo")
-    void deveFalharAoTransferirInativo() {
-        when(repository.existsByIdAndAtivoTrue(1L)).thenReturn(true);
-        when(repository.existsByIdAndAtivoTrue(2L)).thenReturn(false); // ID 2 inativo
-
-        assertThrows(RuntimeException.class, () ->
-                service.transfer(1L, 2L, new BigDecimal("100.00")));
     }
 
     @Test
@@ -96,7 +82,7 @@ class BeneficioServiceTest {
         existente.setId(id);
         existente.setVersion(10L); // Versão no banco é 10
 
-        BeneficioDTO dto = new BeneficioDTO(id, "Nome", "Desc", new BigDecimal("100"), true, 5L); // Front enviou 5
+        BeneficioDTO dto = new BeneficioDTO(id, "Nome", "Desc", new BigDecimal("100"), true, 5L);
 
         when(repository.findByIdAndAtivoTrue(id)).thenReturn(Optional.of(existente));
 
