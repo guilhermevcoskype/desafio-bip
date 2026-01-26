@@ -1,6 +1,6 @@
 # 💰 Sistema de Gestão de Benefícios - Solução
 
-![CI](https://img.shields.io/github/actions/workflow/status/guilhermevcoskype/desafio-bip/main.yml?label=CI%20-%20Full%20Stack&style=flat-square)
+![CI](https://img.shields.io/github/actions/workflow/status/guilhermevcoskype/desafio-bip/ci.yml?label=CI%20-%20Full%20Stack&style=flat-square)
 ![Java](https://img.shields.io/badge/Java-17-%23ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring](https://img.shields.io/badge/Spring-3.2-%236DB33F?style=flat-square&logo=spring&logoColor=white)
 ![Angular](https://img.shields.io/badge/Angular-17-%23DD0031?style=flat-square&logo=angular&logoColor=white)
