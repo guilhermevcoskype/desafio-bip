@@ -26,10 +26,11 @@ export class BeneficioFormComponent implements OnInit {
       descricao: [''],
       valor: [0, [Validators.required, Validators.min(0)]],
       ativo: [true],
-      version: [0] // Campo crucial para o Locking Otimista
+      version: [0]
     });
   }
 
+  //busca benefício no service se for edição
   ngOnInit(): void {
     const id = this.route.snapshot.params['id'];
     if (id) {
@@ -54,7 +55,6 @@ export class BeneficioFormComponent implements OnInit {
         this.router.navigate(['/beneficios']);
       },
       error: (resp) => {
-        console.error('Erro ao salvar benefício', resp.error);
         alert(resp.error.mensagem) // O alert amigável já vem do Service
       }
     });
