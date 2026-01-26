@@ -1,7 +1,6 @@
 package com.example.backend.service;
 
 import com.example.backend.dto.BeneficioDTO;
-import com.example.backend.repository.BeneficioRepository;
 import com.example.ejb.BeneficioEjbService;
 import com.example.ejb.model.Beneficio;
 import lombok.RequiredArgsConstructor;
@@ -14,65 +13,44 @@ import java.util.List;
 public class BeneficioServiceImpl implements BeneficioService {
 
     private final BeneficioEjbService ejbService;
-    private final BeneficioRepository repository;
 
     @Override
     public List<Beneficio> findByAtivoTrue() {
-        return repository.findByAtivoTrue();
+        return ejbService.findByAtivoTrue();
     }
 
     @Override
     public Beneficio findByIdAndAtivoTrue(Long id) {
-        return repository.findByIdAndAtivoTrue(id).orElseThrow(() -> new RuntimeException("Benefício não encontrado ou inativo."));
+        return ejbService.findByIdAndAtivoTrue(id)
+                .orElseThrow(() -> new RuntimeException("Benefício não encontrado ou inativo"));
     }
 
     @Override
     @Transactional // Garante o commit ou rollback
     public Beneficio save(BeneficioDTO beneficioDTO) {
         Beneficio beneficio = beneficioDTO.toEntity();
-        if (beneficio.getId() != null) {
-            // Se for um update, verifica se ele existe
-            this.findByIdAndAtivoTrue(beneficio.getId());
-        } else {
-            beneficio.setAtivo(true);
-            beneficio.setVersion(0L);
-        }
-        return repository.save(beneficio);
+        return ejbService.save(beneficio);
     }
 
     @Override
     @Transactional
     public void deleteById(Long id) {
-        Beneficio beneficio = this.findByIdAndAtivoTrue(id);
-        beneficio.setAtivo(false);
-        repository.save(beneficio);
+        ejbService.deleteById(id);
     }
 
     @Override
     @Transactional
     public Beneficio update(Long id, BeneficioDTO dto) {
-        // 1. Busca o cara que já está no banco (attached)
-        Beneficio existente = this.findByIdAndAtivoTrue(id);
+        Beneficio beneficioAtualizado = dto.toEntity();
+        beneficioAtualizado.setId(id); // Garante que está atualizando o ID correto
 
-        // 2. O Hibernate exige que a versão enviada seja IGUAL à do banco
-        if (dto.version() != existente.getVersion()) {
-            throw new RuntimeException("Dados desatualizados. Por favor, recarregue a página.");
-        }
-
-        // 3. Atualiza apenas os campos permitidos
-        existente.setNome(dto.nome());
-        existente.setDescricao(dto.descricao());
-        existente.setValor(dto.valor());
-        existente.setAtivo(dto.ativo());
-
-        // 4. Salva (O Hibernate incrementará o version automaticamente aqui)
-        return repository.save(existente);
+        return ejbService.update(id, beneficioAtualizado);
     }
 
     @Override
     @Transactional
     public void transfer(Long from, Long to, BigDecimal valor) {
-
+        // Realizar a transferencia
         ejbService.transfer(from, to, valor);
     }
 }

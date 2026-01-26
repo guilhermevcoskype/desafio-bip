@@ -1,7 +1,6 @@
 package com.example.backend.service;
 
 import com.example.backend.dto.BeneficioDTO;
-import com.example.backend.repository.BeneficioRepository;
 import com.example.ejb.BeneficioEjbService;
 import com.example.ejb.model.Beneficio;
 import org.junit.jupiter.api.DisplayName;
@@ -12,9 +11,9 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
-import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -23,68 +22,52 @@ class BeneficioServiceTest {
     @Mock
     private BeneficioEjbService ejbService;
 
-    @Mock
-    private BeneficioRepository repository; // Adicionado para simular validações de ativo
-
     @InjectMocks
     private BeneficioServiceImpl service;
 
     @Test
-    @DisplayName("Deve chamar EJB ao transferir quando ambos benefícios estão ativos")
+    @DisplayName("Deve chamar EJB ao transferir")
     void deveChamarEjbAoTransferir() {
         BigDecimal valor = new BigDecimal("100.00");
-
         service.transfer(1L, 2L, valor);
-
         verify(ejbService, times(1)).transfer(1L, 2L, valor);
     }
 
     @Test
-    @DisplayName("Deve inativar benefício (Soft Delete)")
+    @DisplayName("Deve chamar deleteById do EJB diretamente")
     void deveInativarBeneficio() {
-        Beneficio beneficio = new Beneficio();
-        beneficio.setId(1L);
-        beneficio.setAtivo(true);
-
-        // Simula busca e salvamento
-        when(repository.findByIdAndAtivoTrue(1L)).thenReturn(Optional.of(beneficio));
-
         service.deleteById(1L);
-
-        assertFalse(beneficio.isAtivo()); // Verifica se o estado mudou
-        verify(repository).save(beneficio); // Verifica se o save foi chamado para persistir a inativação
+        // Agora o ServiceImpl apenas repassa o ID para o EJB
+        verify(ejbService).deleteById(1L);
     }
 
     @Test
-    @DisplayName("Deve atualizar benefício com sucesso quando a versão coincide")
+    @DisplayName("Deve converter DTO e chamar update do EJB")
     void deveAtualizarComSucesso() {
         Long id = 1L;
-        Beneficio existente = new Beneficio();
-        existente.setId(id);
-        existente.setVersion(5L); // Versão atual no banco
-
         BeneficioDTO dto = new BeneficioDTO(id, "Nome Novo", "Desc", new BigDecimal("100"), true, 5L);
 
-        when(repository.findByIdAndAtivoTrue(id)).thenReturn(Optional.of(existente));
-        when(repository.save(any(Beneficio.class))).thenReturn(existente);
+        // Simulando o retorno do EJB
+        Beneficio mockRetorno = new Beneficio();
+        mockRetorno.setNome("Nome Novo");
+        when(ejbService.update(eq(id), any(Beneficio.class))).thenReturn(mockRetorno);
 
         Beneficio resultado = service.update(id, dto);
 
         assertEquals("Nome Novo", resultado.getNome());
-        verify(repository).save(existente);
+        // Verifica se o EJB recebeu o ID correto e algum objeto Beneficio
+        verify(ejbService).update(eq(id), any(Beneficio.class));
     }
 
     @Test
-    @DisplayName("Deve lançar exceção quando a versão do DTO é diferente da do banco")
-    void deveLancarExcecaoVersaoDiferente() {
+    @DisplayName("Deve lançar RuntimeException se o EJB lançar exceção de negócio")
+    void deveRepassarExcecaoDoEjb() {
         Long id = 1L;
-        Beneficio existente = new Beneficio();
-        existente.setId(id);
-        existente.setVersion(10L); // Versão no banco é 10
-
         BeneficioDTO dto = new BeneficioDTO(id, "Nome", "Desc", new BigDecimal("100"), true, 5L);
 
-        when(repository.findByIdAndAtivoTrue(id)).thenReturn(Optional.of(existente));
+        // Simulando o EJB lançando erro (ex: erro de versão/locking)
+        doThrow(new jakarta.persistence.OptimisticLockException("Erro"))
+                .when(ejbService).update(eq(id), any(Beneficio.class));
 
         assertThrows(RuntimeException.class, () -> service.update(id, dto));
     }

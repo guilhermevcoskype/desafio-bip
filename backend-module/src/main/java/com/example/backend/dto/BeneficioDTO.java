@@ -30,7 +30,7 @@ public record BeneficioDTO(
         @Schema(description = "Número da versão para Locking Otimista", example = "0")
         long version
 ) {
-    // Método para converter DTO -> Entidade (Criação)
+    // Método para converter DTO
     public Beneficio toEntity() {
         Beneficio entidade = new Beneficio();
         entidade.setId(this.id);
@@ -42,7 +42,7 @@ public record BeneficioDTO(
         return entidade;
     }
 
-    // Método estático para converter Entidade -> DTO (Retorno)
+    // Método estático para converter Entidade
     public static BeneficioDTO fromEntity(Beneficio entidade) {
         return new BeneficioDTO(
                 entidade.getId(),
