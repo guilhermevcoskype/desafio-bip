@@ -1,32 +1,41 @@
+<div align="center">
+
 # 💰 Sistema de Gestão de Benefícios - Solução
-<p align="center">
+
+<p>
   <img src="https://img.shields.io/github/actions/workflow/status/guilhermevcoskype/desafio-bip/ci.yml?label=CI%20Full%20Stack&style=flat-square&logo=github" alt="CI Status">
   <img src="https://img.shields.io/badge/Java-17-%23ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java">
   <img src="https://img.shields.io/badge/Spring-3.2-%236DB33F?style=flat-square&logo=spring&logoColor=white" alt="Spring">
   <img src="https://img.shields.io/badge/Angular-17-%23DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular">
   <img src="https://img.shields.io/badge/TypeScript-5-%23007ACC?style=flat-square&logo=typescript&logoColor=white" alt="TS">
 </p>
-Esta é a minha implementação para o desafio técnico de gestão de benefícios. O foco foi criar uma aplicação resiliente, segura e com alta rastreabilidade de dados.
+
+**Implementação completa do desafio técnico de gestão de benefícios**  
+Aplicação resiliente, segura e com alta rastreabilidade de dados
+
+</div>
+
+---
 
 ## 🛠️ Tecnologias e Diferenciais
 
 ### Backend
 - **Spring Boot 3 + Java 17**
-- **EJB (Jakarta EE)**: Utilizado para desacoplar a lógica de negócio e garantir transacionalidade.
-- **Locking Otimista (@Version)**: Proteção nativa contra escrita simultânea (Lost Update).
-- **Soft Delete**: Implementado para manter integridade histórica dos dados.
-- **Swagger/OpenAPI**: Documentação interativa para testes da API.
-- **H2 Database**: Banco em memória para desenvolvimento e testes.
+- **EJB (Jakarta EE)**: Utilizado para desacoplar a lógica de negócio e garantir transacionalidade
+- **Locking Otimista (@Version)**: Proteção nativa contra escrita simultânea (Lost Update)
+- **Soft Delete**: Implementado para manter integridade histórica dos dados
+- **Swagger/OpenAPI**: Documentação interativa para testes da API
+- **H2 Database**: Banco em memória para desenvolvimento e testes
 
 ### Frontend
-- **Angular 20**: Uso de componentes Standalone e Sinais (Signals) para melhor performance.
-- **Bootstrap 5**: Interface limpa, responsiva e focada na experiência do usuário (UX).
+- **Angular 20**: Uso de componentes Standalone e Sinais (Signals) para melhor performance
+- **Bootstrap 5**: Interface limpa, responsiva e focada na experiência do usuário (UX)
 
 ### 🔄 Integração Contínua (CI)
 Este projeto utiliza **GitHub Actions** para garantir a integridade do código. A cada push:
-1. O ambiente é preparado com JDK 17 e Node.js 20.
-2. O Backend é compilado e todos os **Testes de Integração** (incluindo fluxos de banco de dados H2) são executados.
-3. O Frontend Angular passa pelo processo de Lint e Build de produção.
+1. O ambiente é preparado com JDK 17 e Node.js 20
+2. O Backend é compilado e todos os **Testes de Integração** (incluindo fluxos de banco de dados H2) são executados
+3. O Frontend Angular passa pelo processo de Lint e Build de produção
 
 ---
 
@@ -184,29 +193,34 @@ npm install
 
 ## 📖 Documentação Original do Desafio
 
-# 🏗️ Desafio Fullstack Integrado
-🚨 Instrução Importante (LEIA ANTES DE COMEÇAR)
+<details>
+<summary><b>🏗️ Desafio Fullstack Integrado (clique para expandir)</b></summary>
+
+### 🚨 Instrução Importante (LEIA ANTES DE COMEÇAR)
 ❌ NÃO faça fork deste repositório.
 
 Este repositório é fornecido como modelo/base. Para realizar o desafio, você deve:
-✅ Opção correta (obrigatória)
-  Clique em “Use this template” (se este repositório estiver marcado como Template)
+
+✅ **Opção correta (obrigatória)**
+- Clique em "Use this template" (se este repositório estiver marcado como Template)
+
 OU
-  Clone este repositório e crie um NOVO repositório público em sua conta GitHub.
+- Clone este repositório e crie um NOVO repositório público em sua conta GitHub
+
 📌 O resultado deve ser um repositório próprio, independente deste.
 
-## 🎯 Objetivo
+### 🎯 Objetivo
 Criar solução completa em camadas (DB, EJB, Backend, Frontend), corrigindo bug em EJB e entregando aplicação funcional.
 
-## 📦 Estrutura
-- db/: scripts schema e seed
-- ejb-module/: serviço EJB com bug a ser corrigido
-- backend-module/: backend Spring Boot
-- frontend/: app Angular
-- docs/: instruções e critérios
-- .github/workflows/: CI
+### 📦 Estrutura
+- `db/`: scripts schema e seed
+- `ejb-module/`: serviço EJB com bug a ser corrigido
+- `backend-module/`: backend Spring Boot
+- `frontend/`: app Angular
+- `docs/`: instruções e critérios
+- `.github/workflows/`: CI
 
-## ✅ Tarefas do candidato
+### ✅ Tarefas do candidato
 1. Executar db/schema.sql e db/seed.sql
 2. Corrigir bug no BeneficioEjbService
 3. Implementar backend CRUD + integração com EJB
@@ -215,11 +229,11 @@ Criar solução completa em camadas (DB, EJB, Backend, Frontend), corrigindo bug
 6. Documentar (Swagger, README)
 7. Submeter via fork + PR
 
-## 🐞 Bug no EJB
+### 🐞 Bug no EJB
 - Transferência não verifica saldo, não usa locking, pode gerar inconsistência
 - Espera-se correção com validações, rollback, locking/optimistic locking
 
-## 📊 Critérios de avaliação
+### 📊 Critérios de avaliação
 - Arquitetura em camadas (20%)
 - Correção EJB (20%)
 - CRUD + Transferência (15%)
@@ -227,3 +241,5 @@ Criar solução completa em camadas (DB, EJB, Backend, Frontend), corrigindo bug
 - Testes (15%)
 - Documentação (10%)
 - Frontend (10%)
+
+</details>
