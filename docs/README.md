@@ -1,10 +1,10 @@
 # 💰 Sistema de Gestão de Benefícios - Solução
 
-![Build Status](https://github.com/guilhermevcoskype/desafio-bip/actions/workflows/ci.yml/badge.svg)
-![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring](https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white)
-![Angular](https://img.shields.io/badge/angular-%23DD0031.svg?style=for-the-badge&logo=angular&logoColor=white)
-![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![CI](https://img.shields.io/github/actions/workflow/status/guilhermevcoskype/desafio-bip/main.yml?label=CI%20-%20Full%20Stack&style=flat-square)
+![Java](https://img.shields.io/badge/Java-17-%23ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring](https://img.shields.io/badge/Spring-3.2-%236DB33F?style=flat-square&logo=spring&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-17-%23DD0031?style=flat-square&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-%23007ACC?style=flat-square&logo=typescript&logoColor=white)
 
 Esta é a minha implementação para o desafio técnico de gestão de benefícios. O foco foi criar uma aplicação resiliente, segura e com alta rastreabilidade de dados.
 
